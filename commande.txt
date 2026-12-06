@@ -1,0 +1,22 @@
+NODE Sam
+NODE Jordan
+NODE Marie
+NODE Cate
+NODE Emma
+NODE Cipher
+NODE Inès
+NODE Jean-Pierre
+
+NODE Marie
+NODE Alice3
+NODE
+DEL Cate
+DEL Cate
+DEL Bob
+BLA Sam
+
+FRIEND Sam Jordan
+FRIEND Alice Bob
+
+UNFRIEND Alice Bob
+
