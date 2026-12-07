@@ -1,7 +1,4 @@
-import exception.NameAlreadyExistsException;
-import exception.NameIsEmptyException;
-import exception.NotANameException;
-import exception.PersonNotFoundException;
+import exception.*;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -20,6 +17,7 @@ public class Sociogramme {
         if(!nom.matches("\\p{L}+(-\\p{L}+)*")){
             throw new NotANameException(nom + " n'est pas un nom valide (lettres uniquement)");
         }
+
         Personne personne = new Personne(nom);
         if(personnes.contains(personne)){
             throw new NameAlreadyExistsException(nom + " existe déjà");
@@ -48,10 +46,13 @@ public class Sociogramme {
         Personne p2 = trouver(vers);
 
         if (p1 == null) {
-            throw new PersonNotFoundException(de+" n'existe pas");
+            throw new PersonNotFoundException(de+" n'existe pas.");
         }
         if (p2 == null) {
-            throw new PersonNotFoundException(vers+" n'existe pas");
+            throw new PersonNotFoundException(vers+" n'existe pas.");
+        }
+        if (p1 == p2){
+            throw new SelfFriendshipException(de+" ne pas être ami avec lui/elle même.");
         }
 
         p1.declarerAmitie(p2);

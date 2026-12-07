@@ -1,7 +1,4 @@
-import exception.NameAlreadyExistsException;
-import exception.NameIsEmptyException;
-import exception.NotANameException;
-import exception.PersonNotFoundException;
+import exception.*;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -135,6 +132,17 @@ class SociogrammeTest {
     }
 
     @Test
+    void impossible_de_creer_une_amitiee_avec_soi_meme(){
+        Sociogramme sociogramme = new Sociogramme();
+
+        sociogramme.ajouterPersonne("Alice");
+
+        assertThrows(SelfFriendshipException.class, () -> {
+            sociogramme.creerAmitiee("Alice","Alice");
+        });
+    }
+
+    @Test
     void detecter_les_meneurs_fonctionne(){
         Sociogramme sociogramme = new Sociogramme();
 
@@ -187,7 +195,7 @@ class SociogrammeTest {
     }
 
     @Test
-    void detecter_les_conseillers_fonctionne(){
+    void detecter_les_conseillers_fonctionnent(){
         Sociogramme sociogramme = new Sociogramme();
         sociogramme.ajouterPersonne("Alice");
         sociogramme.ajouterPersonne("Bob");

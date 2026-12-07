@@ -117,6 +117,14 @@ class InterpreteurTest {
     }
 
     @Test
+    void UNFRIEND_une_amitie_qui_n_existe_pas_renvoie_une_erreur(){
+        sociogramme.ajouterPersonne("Bob");
+        sociogramme.ajouterPersonne("Alice");
+        String resultat = interpreteur.executer("UNFRIEND Bob Alice");
+        assertTrue(resultat.startsWith("ERREUR"));
+    }
+
+    @Test
     void GET_LEADERS_donne_une_liste_de_String(){
         sociogramme.ajouterPersonne("Alice");
         sociogramme.ajouterPersonne("Bob");
