@@ -1,8 +1,0 @@
-NODE Aysu
-NODE Ali
-NODE Alice
-NODE Bob
-NODE Inès
-NODE Gal
-NODE Alex
-NODE Solal

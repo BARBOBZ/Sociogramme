@@ -52,7 +52,7 @@ public class Sociogramme {
             throw new PersonNotFoundException(vers+" n'existe pas.");
         }
         if (p1 == p2){
-            throw new SelfFriendshipException(de+" ne pas être ami avec lui/elle même.");
+            throw new SelfFriendshipException(de+" ne peut pas être ami avec lui/elle même.");
         }
 
         p1.declarerAmitie(p2);

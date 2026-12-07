@@ -1,0 +1,3 @@
+NODE Alice
+NODE Bob
+NODE Charles

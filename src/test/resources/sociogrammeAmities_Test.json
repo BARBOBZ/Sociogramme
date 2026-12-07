@@ -1,0 +1,7 @@
+{
+  "personnes": ["Alice", "Bob", "Charles"],
+  "amities": [
+    { "de": "Alice", "vers": "Bob" },
+    { "de": "Charles",  "vers": "Alice" }
+  ]
+}
