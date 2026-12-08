@@ -26,13 +26,13 @@ public class Main {
     private static void repl(Interpreteur interpreteur){
         Scanner clavier = new Scanner(System.in, StandardCharsets.UTF_8);
         System.out.println("Sociogramme - tapez EXIT pour quitter");
-        while(true){
+        while (true) {
             System.out.print("> ");
-            if(!clavier.hasNextLine()){
+            if (!clavier.hasNextLine()) {
                 break; // fin de l'entrée (Ctrl+D / Ctrl+Z)
             }
             String ligne = clavier.nextLine();
-            if(ligne.strip().equalsIgnoreCase("EXIT")){
+            if (ligne.strip().equalsIgnoreCase("EXIT")) {
                 break;
             }
             afficher(interpreteur.executer(ligne));

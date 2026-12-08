@@ -1,5 +1,9 @@
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import java.nio.file.Path;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -7,6 +11,9 @@ class InterpreteurTest {
 
     private Sociogramme sociogramme;
     private Interpreteur interpreteur;
+
+    @TempDir
+    Path dossierTemporaire;
 
     @BeforeEach
     void setUp() {
@@ -162,5 +169,42 @@ class InterpreteurTest {
 
         String resultat = interpreteur.executer("GET ADVISERS");
         assertEquals("Liste des conseillers : Elodie", resultat);
+    }
+
+    @Test
+    void LOAD_recharge_un_sociogramme_depuis_un_fichier_json(){
+        String resultat = interpreteur.executer("LOAD src/test/resources/sociogrammeComplet_Test.json");
+        assertEquals("Sociogramme chargé avec succès.", resultat);
+    }
+
+    @Test
+    void LOAD_ecrase_l_ancien_sociogramme(){
+        interpreteur.executer("NODE Alice");
+        interpreteur.executer("NODE Zoe");
+        assertEquals(2, sociogramme.getPersonnes().size());
+        assertEquals("Alice", sociogramme.getPersonnes().getFirst().getNom());
+
+        interpreteur.executer("LOAD src/test/resources/sociogrammeComplet_Test.json");
+        assertEquals(5,interpreteur.getSociogramme().getPersonnes().size());
+        assertFalse(interpreteur.getSociogramme().getPersonnes().contains(new Personne("Zoe")));
+    }
+
+    @Test
+    void SAVE_enregistre_le_sociogramme_avec_les_bonnes_donnees(){
+
+        String chemin = dossierTemporaire.resolve("test.json").toString();
+
+        interpreteur.executer("NODE Alice");
+        interpreteur.executer("NODE Bob");
+        interpreteur.executer("NODE Charles");
+        interpreteur.executer("NODE David");
+        interpreteur.executer("FRIEND Alice Bob");
+        interpreteur.executer("FRIEND Bob Alice");
+        interpreteur.executer("FRIEND Alice Charles");
+
+        String resultat = interpreteur.executer("SAVE " + chemin);
+
+        assertEquals("Fichier sauvegarder avec succès.", resultat);
+
     }
 }

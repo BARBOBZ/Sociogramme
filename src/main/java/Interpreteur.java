@@ -1,13 +1,18 @@
 import exception.SociogrammeException;
 
+import java.io.File;
 import java.util.List;
 
 public class Interpreteur {
 
+
+
     private Sociogramme sociogramme;
+    private SauvegardeJson sauvegardeJson;
 
     public Interpreteur(Sociogramme sociogramme) {
         this.sociogramme = sociogramme;
+        this.sauvegardeJson = new SauvegardeJson();
     }
 
     public String executer(String input){
@@ -64,6 +69,12 @@ public class Interpreteur {
                             resultat = new StringBuilder("ERREUR : commande inconnue : " + commande[1]);
                     }
                     break;
+                case "LOAD":
+                    verifierArguments(commande, 2, "LOAD pathDuFichier.json");
+                    Sociogramme sociogrammeCharge = sauvegardeJson.load(new File(commande[1]));
+                    resultat = new StringBuilder("Sociogramme chargé avec succès.");
+                    this.setSociogramme(sociogrammeCharge);
+                    break;
                 default:
                     resultat = new StringBuilder("ERREUR : commande inconnue : " + commande[0]);
             }
@@ -79,5 +90,13 @@ public class Interpreteur {
         if(commande.length != nbArguments){
             throw new SociogrammeException("syntaxe attendue : " + syntaxe);
         }
+    }
+
+    public void setSociogramme(Sociogramme sociogramme) {
+        this.sociogramme = sociogramme;
+    }
+
+    public Sociogramme getSociogramme() {
+        return sociogramme;
     }
 }
